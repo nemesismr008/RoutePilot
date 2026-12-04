@@ -19,6 +19,18 @@
 
 ---
 
+## Screenshots
+
+| Home | Routes | Create Route | Sheet Scanner (3 Modes) |
+| :---: | :---: | :---: | :---: |
+| ![Home](assets/screenshots/01_home.jpg) | ![Routes](assets/screenshots/02_routes.jpg) | ![Create Route](assets/screenshots/03_create_route.jpg) | ![Sheet Scanner](assets/screenshots/05_sheet_scanner.jpg) |
+
+| Stops List | Interactive Map | Bulk Import | Create Stop |
+| :---: | :---: | :---: | :---: |
+| ![Stops List](assets/screenshots/06_stops_list.jpg) | ![Map View](assets/screenshots/07_map_view.jpg) | ![Import](assets/screenshots/04_import_file.jpg) | ![Create Stop](assets/screenshots/08_create_stop.jpg) |
+
+---
+
 ## Key Features
 
 ### 1. Smart Multi-Stop Route Optimization
