@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Route Pilot</string>
+    <string name="live_route_channel_name">Active Route Tracking</string>
+    <string name="live_route_channel_desc">Shows current stop details, auto-mark status, and quick actions while driving</string>
+    <string name="backup_channel_name">Backup Reminders</string>
+</resources>
