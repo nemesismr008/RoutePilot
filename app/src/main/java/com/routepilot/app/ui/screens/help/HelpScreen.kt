@@ -14,10 +14,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.AltRoute
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.AltRoute
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.GpsFixed
 import androidx.compose.material.icons.filled.Navigation
@@ -70,7 +70,7 @@ fun HelpScreen(onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             HelpCard(
-                icon = Icons.Default.AltRoute,
+                icon = Icons.AutoMirrored.Filled.AltRoute,
                 title = "1. Route Optimization & TSP",
                 description = "Route Pilot runs a local 2-Opt and Or-Opt optimization engine. You can choose starting points (My Location, Fixed Address, First Stop) and ending points (Auto Best End, Back to Start). Supports up to 300 stops in seconds with instant Undo."
             )
@@ -100,7 +100,7 @@ fun HelpScreen(onBack: () -> Unit) {
             )
 
             HelpCard(
-                icon = Icons.Default.Chat,
+                icon = Icons.AutoMirrored.Filled.Chat,
                 title = "6. Customer Messaging",
                 description = "Send pre-formatted notification templates ('On my way', 'Arrived') with dynamic tokens ({name}, {address}, {eta}) via WhatsApp, WhatsApp Business, Telegram, or SMS."
             )

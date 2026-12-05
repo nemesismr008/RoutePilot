@@ -155,13 +155,13 @@ class LiveRouteForegroundService : LifecycleService(), LocationListener {
 
     @SuppressLint("MissingPermission")
     private fun startLocationUpdates() {
+        if (!cachedSettings.autoMarkStopEnabled) return
         runCatching {
             locationManager?.let { lm ->
                 if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                    lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 4000L, 5f, this)
-                }
-                if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
-                    lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 5000L, 10f, this)
+                    lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 8000L, 15f, this)
+                } else if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                    lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 15000L, 30f, this)
                 }
             }
         }
@@ -530,6 +530,7 @@ class LiveRouteForegroundService : LifecycleService(), LocationListener {
 
     override fun onProviderEnabled(provider: String) {}
     override fun onProviderDisabled(provider: String) {}
+    @Deprecated("Deprecated in Java")
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
 
     companion object {

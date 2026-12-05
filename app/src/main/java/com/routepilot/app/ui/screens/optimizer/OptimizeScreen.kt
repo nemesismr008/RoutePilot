@@ -21,11 +21,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.DirectionsBike
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.DirectionsBike
 import androidx.compose.material.icons.filled.DirectionsCar
-import androidx.compose.material.icons.filled.DirectionsWalk
-import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.TwoWheeler
@@ -316,7 +316,7 @@ fun OptimizeScreen(
                             Column {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.HelpOutline,
+                                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                                         contentDescription = "Help",
                                         tint = PilotBlue,
                                         modifier = Modifier.size(18.dp)
@@ -381,7 +381,7 @@ fun OptimizeScreen(
                             Column {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.HelpOutline,
+                                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                                         contentDescription = "Help",
                                         tint = PilotBlue,
                                         modifier = Modifier.size(18.dp)
@@ -402,9 +402,9 @@ fun OptimizeScreen(
                                 ) {
                                     listOf(
                                         TravelMode.CAR to Icons.Default.DirectionsCar,
-                                        TravelMode.BICYCLE to Icons.Default.DirectionsBike,
+                                        TravelMode.BICYCLE to Icons.AutoMirrored.Filled.DirectionsBike,
                                         TravelMode.MOTORCYCLE to Icons.Default.TwoWheeler,
-                                        TravelMode.WALKING to Icons.Default.DirectionsWalk
+                                        TravelMode.WALKING to Icons.AutoMirrored.Filled.DirectionsWalk
                                     ).forEach { (mode, icon) ->
                                         val isSelected = uiState.options.travelMode == mode
                                         Box(
@@ -489,7 +489,7 @@ fun OptimizeScreen(
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
-                                        imageVector = Icons.Default.HelpOutline,
+                                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                                         contentDescription = "Help",
                                         tint = PilotBlue,
                                         modifier = Modifier.size(18.dp)

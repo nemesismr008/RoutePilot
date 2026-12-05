@@ -23,11 +23,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.AltRoute
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
-import androidx.compose.material.icons.filled.AltRoute
+import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Info
@@ -246,7 +246,7 @@ fun SettingsScreen(
             ) {
                 Column {
                     SettingsTile(
-                        icon = Icons.Default.AltRoute,
+                        icon = Icons.AutoMirrored.Filled.AltRoute,
                         title = "OSRM Routing Base URL",
                         subtitle = settings.osrmBaseUrl,
                         onClick = { showOsrmDialog = true }
@@ -274,7 +274,7 @@ fun SettingsScreen(
             ) {
                 Column {
                     SettingsTile(
-                        icon = Icons.Default.Chat,
+                        icon = Icons.AutoMirrored.Filled.Chat,
                         title = "Message Templates",
                         subtitle = "SMS, WhatsApp, and Telegram dispatch templates",
                         onClick = onNavigateToTemplates

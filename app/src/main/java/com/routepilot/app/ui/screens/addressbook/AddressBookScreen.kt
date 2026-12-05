@@ -29,6 +29,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Call
@@ -37,7 +38,6 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MoreVert
@@ -182,7 +182,7 @@ fun AddressBookScreen(
                         // Map / List toggle
                         IconButton(onClick = { viewModel.toggleMapView() }) {
                             Icon(
-                                imageVector = if (isMapView) Icons.Default.List else Icons.Default.Map,
+                                imageVector = if (isMapView) Icons.AutoMirrored.Filled.List else Icons.Default.Map,
                                 contentDescription = if (isMapView) "List View" else "Map View",
                                 tint = PilotBlue
                             )

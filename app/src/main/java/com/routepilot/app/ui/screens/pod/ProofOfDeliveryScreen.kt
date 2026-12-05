@@ -62,6 +62,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -152,8 +153,12 @@ fun ProofOfDeliveryScreen(
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture()
     ) { success ->
-        if (success && tempPhotoFile != null) {
-            capturedPhotoUri = Uri.fromFile(tempPhotoFile)
+        val file = tempPhotoFile
+        if (success && file != null) {
+            scope.launch {
+                compressPodPhotoInPlace(file)
+                capturedPhotoUri = Uri.fromFile(file)
+            }
         }
     }
 
@@ -327,12 +332,12 @@ fun ProofOfDeliveryScreen(
                     }
 
                     capturedPhotoUri?.path?.let { path ->
-                        val previewBitmap = remember(path) {
-                            runCatching { BitmapFactory.decodeFile(path) }.getOrNull()
+                        val previewBitmap by produceState<Bitmap?>(initialValue = null, key1 = path) {
+                            value = decodeSampledBitmap(path, reqWidth = 800, reqHeight = 600)
                         }
-                        if (previewBitmap != null) {
+                        previewBitmap?.let { bmp ->
                             Image(
-                                bitmap = previewBitmap.asImageBitmap(),
+                                bitmap = bmp.asImageBitmap(),
                                 contentDescription = "Delivery proof photo",
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
@@ -547,5 +552,57 @@ private suspend fun saveSignatureBitmap(
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
         file.absolutePath
+    }.getOrNull()
+}
+
+private suspend fun compressPodPhotoInPlace(
+    file: File,
+    maxDimension: Int = 1280,
+    jpegQuality: Int = 82
+) = withContext(Dispatchers.IO) {
+    runCatching {
+        if (!file.exists()) return@withContext
+        val decoded = decodeSampledBitmap(file.absolutePath, maxDimension, maxDimension) ?: return@withContext
+        val scale = minOf(
+            1f,
+            maxDimension.toFloat() / maxOf(decoded.width, decoded.height).coerceAtLeast(1)
+        )
+        val finalBitmap = if (scale < 0.99f) {
+            val w = (decoded.width * scale).toInt().coerceAtLeast(1)
+            val h = (decoded.height * scale).toInt().coerceAtLeast(1)
+            Bitmap.createScaledBitmap(decoded, w, h, true).also {
+                if (it !== decoded) decoded.recycle()
+            }
+        } else {
+            decoded
+        }
+        FileOutputStream(file).use { out ->
+            finalBitmap.compress(Bitmap.CompressFormat.JPEG, jpegQuality, out)
+        }
+        finalBitmap.recycle()
+    }
+}
+
+private suspend fun decodeSampledBitmap(
+    path: String,
+    reqWidth: Int,
+    reqHeight: Int
+): Bitmap? = withContext(Dispatchers.IO) {
+    runCatching {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(path, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@runCatching null
+
+        var inSampleSize = 1
+        while (bounds.outHeight / (inSampleSize * 2) >= reqHeight &&
+            bounds.outWidth / (inSampleSize * 2) >= reqWidth
+        ) {
+            inSampleSize *= 2
+        }
+        val opts = BitmapFactory.Options().apply {
+            this.inSampleSize = inSampleSize
+            inPreferredConfig = Bitmap.Config.RGB_565
+        }
+        BitmapFactory.decodeFile(path, opts)
     }.getOrNull()
 }
